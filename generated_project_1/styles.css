@@ -1,0 +1,306 @@
+/*
+  Calculator Styles
+  Implements responsive layout, color scheme, and button styling.
+*/
+
+:root {
+  /* Color palette */
+  --color-bg: #f5f5f5;
+  --color-display-bg: #222;
+  --color-display-text: #fff;
+  --color-button-bg: #e0e0e0;
+  --color-button-text: #000;
+  --color-operator-bg: #ff9500;
+  --color-operator-text: #fff;
+  --color-equals-bg: #34c759;
+  --color-equals-text: #fff;
+  --color-clear-bg: #ff3b30;
+  --color-clear-text: #fff;
+  --color-zero-bg: #d4d4d2;
+
+  /* Font sizes */
+  --font-size-display: 2rem;
+  --font-size-button: 1.5rem;
+
+  /* Spacing */
+  --calc-max-width: 400px;
+  --calc-padding: 1rem;
+  --button-gap: 0.5rem;
+  --button-radius: 0.4rem;
+  --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+
+  /* Todo App variables */
+  --todo-bg: #ffffff;
+  --todo-primary: #2c3e50;
+  --todo-accent: #3498db;
+  --todo-accent-hover: #2980b9; /* darker shade of accent */
+  --todo-success: #27ae60;
+  --todo-danger: #e74c3c;
+  --todo-muted: #7f8c8d;
+  --todo-spacing: 1rem;
+  --todo-max-width: 600px;
+  --todo-input-height: 2.5rem;
+  --todo-font-base: 1rem;
+}
+
+/* Calculator container */
+#calculator {
+  max-width: var(--calc-max-width);
+  margin: 2rem auto;
+  padding: var(--calc-padding);
+  background: var(--color-bg);
+  border-radius: var(--button-radius);
+  box-shadow: var(--box-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: var(--button-gap);
+}
+
+/* Display */
+.display {
+  background: var(--color-display-bg);
+  color: var(--color-display-text);
+  height: 4rem;
+  line-height: 4rem;
+  font-size: var(--font-size-display);
+  text-align: right;
+  padding: 0 0.5rem;
+  border-radius: var(--button-radius);
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: nowrap;
+}
+
+/* Buttons grid */
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--button-gap);
+}
+
+/* Base button style */
+button {
+  width: 100%;
+  height: 3rem;
+  font-size: var(--font-size-button);
+  background: var(--color-button-bg);
+  color: var(--color-button-text);
+  border: none;
+  border-radius: var(--button-radius);
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+/* Operator buttons */
+button[data-action="operator"] {
+  background: var(--color-operator-bg);
+  color: var(--color-operator-text);
+}
+
+/* Equals button */
+button[data-action="equals"],
+button#equals {
+  background: var(--color-equals-bg);
+  color: var(--color-equals-text);
+  grid-column: span 1;
+}
+
+/* Clear and Backspace buttons */
+button[data-action="clear"],
+button[data-action="backspace"] {
+  background: var(--color-clear-bg);
+  color: var(--color-clear-text);
+}
+
+/* Zero button spans two columns */
+button.zero {
+  grid-column: span 2;
+  background: var(--color-zero-bg);
+}
+
+/* Decimal button – keep default styling */
+button[data-action="decimal"] {
+  /* No extra styling needed */
+}
+
+/* Digit buttons – default background already set */
+button[data-action="digit"] {
+  /* No extra styling needed */
+}
+
+/* Responsive adjustments for calculator */
+@media (max-width: 600px) {
+  :root {
+    --font-size-display: 1.5rem;
+    --font-size-button: 1.2rem;
+    --button-gap: 0.4rem;
+    --calc-padding: 0.8rem;
+  }
+
+  .display {
+    height: 3rem;
+    line-height: 3rem;
+  }
+
+  button {
+    height: 2.5rem;
+  }
+}
+
+/* --------------------------------------------------- */
+/* Todo App Styles */
+/* --------------------------------------------------- */
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--color-bg);
+  color: var(--todo-primary);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--todo-spacing);
+}
+
+header {
+  width: 100%;
+  text-align: center;
+  margin-bottom: var(--todo-spacing);
+}
+
+header h1 {
+  margin: 0;
+  font-size: 2rem;
+  color: var(--todo-primary);
+}
+
+/* Form layout */
+#task-form {
+  display: flex;
+  gap: var(--button-gap);
+  width: 100%;
+  max-width: var(--todo-max-width);
+  margin-bottom: var(--todo-spacing);
+}
+
+#task-form input {
+  flex: 1;
+  height: var(--todo-input-height);
+  padding: 0 0.5rem;
+  font-size: var(--todo-font-base);
+  border: 1px solid var(--todo-muted);
+  border-radius: var(--button-radius);
+}
+
+#task-form button {
+  height: var(--todo-input-height);
+  background: var(--todo-accent);
+  color: #fff;
+  border: none;
+  border-radius: var(--button-radius);
+  cursor: pointer;
+  font-size: var(--todo-font-base);
+  padding: 0 1rem;
+}
+
+#task-form button:hover {
+  background: var(--todo-accent-hover);
+}
+
+/* Task list */
+.task-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 auto;
+  width: 100%;
+  max-width: var(--todo-max-width);
+}
+
+.task-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--todo-bg);
+  padding: 0.75rem;
+  margin-bottom: 0.5rem;
+  border: 1px solid var(--todo-muted);
+  border-radius: var(--button-radius);
+  transition: background 0.2s ease;
+}
+
+.task-item:hover {
+  background: #f9f9f9;
+}
+
+.task-item .task-text {
+  flex: 1;
+  margin-right: 0.5rem;
+  word-break: break-word;
+}
+
+/* Completed state */
+.task-item.completed .task-text,
+.completed .task-text {
+  text-decoration: line-through;
+  color: var(--todo-muted);
+}
+
+.complete-btn,
+.delete-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 0.9rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: var(--button-radius);
+}
+
+.complete-btn {
+  color: var(--todo-success);
+}
+
+.complete-btn:hover {
+  background: rgba(39, 174, 96, 0.1);
+}
+
+.delete-btn {
+  color: var(--todo-danger);
+}
+
+.delete-btn:hover {
+  background: rgba(231, 76, 60, 0.1);
+}
+
+/* Media query for small screens */
+@media (max-width: 600px) {
+  header h1 {
+    font-size: 1.5rem;
+  }
+
+  #task-form {
+    flex-direction: column;
+  }
+
+  #task-form button {
+    width: 100%;
+    margin-top: 0.5rem;
+  }
+
+  .task-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .task-item .task-text {
+    margin-bottom: 0.5rem;
+  }
+
+  .complete-btn,
+  .delete-btn {
+    font-size: 0.8rem;
+  }
+}

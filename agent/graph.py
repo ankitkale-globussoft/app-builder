@@ -26,7 +26,7 @@ def planner_agent(state: dict) -> dict:
 
 def architect_agent(state: dict) -> dict:
     plan: Plan = state["plan"]
-    resp = llm.with_structured_output(TaskPlan).invoke(architect_prompt(plan))
+    resp = llm.with_structured_output(TaskPlan).invoke(architect_prompt(plan=plan.model_dump_json()))
     if resp is None:
         raise ValueError("Architect didnot return a valid response")
 
@@ -57,7 +57,7 @@ def coder_agent(state: dict) -> dict:
     )
 
     system_prompt = coder_system_prompt()
-    resp = llm.invoke(system_prompt + user_prompt)
+    # resp = llm.invoke(system_prompt + user_prompt)
 
     coder_tools = [read_file, write_file, list_files, get_current_directory]
     react_agent = create_react_agent(llm, coder_tools)
@@ -81,8 +81,8 @@ graph.set_entry_point("planner")
 
 agent = graph.compile()
 
-user_prompt = "Make a simple calculator web application"
+user_prompt = "make a simple todo web page"
 
-result = agent.invoke({"user_prompt": user_prompt}, {"recursion_limit": 100})
-
-print(result)
+if __name__ == "__main__":
+    result = agent.invoke({"user_prompt": user_prompt}, {"recursion_limit": 100})
+    print("Final State: ", result)
