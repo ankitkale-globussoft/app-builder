@@ -1,0 +1,263 @@
+/*
+ * Colorful Todo App Styles
+ * --------------------------------------------------
+ * This stylesheet defines the visual appearance of the Todo application.
+ * It uses CSS custom properties for easy theming, modern layout techniques,
+ * and smooth transitions for a polished user experience.
+ */
+
+/* --------------------------------------------------
+ * Root variables – colour palette & timing
+ * -------------------------------------------------- */
+:root {
+  /* Primary brand colour */
+  --color-primary: #4a90e2;      /* a bright blue */
+  /* Secondary colour – used for accents and hover states */
+  --color-secondary: #50e3c2;    /* teal */
+  /* Accent colour – for active tabs, buttons, etc. */
+  --color-accent: #f5a623;       /* warm orange */
+
+  /* Text colours */
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #f0f0f0;
+  --color-text-muted: #888888;
+
+  /* Transition timing */
+  --transition-duration: 0.2s;
+  --transition-ease: ease-in-out;
+}
+
+/* --------------------------------------------------
+ * Global reset & body styling
+ * -------------------------------------------------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  color: var(--color-text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-x: hidden;
+}
+
+/* --------------------------------------------------
+ * Main container – .todo-app
+ * -------------------------------------------------- */
+.todo-app {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  width: 90%;
+  max-width: 500px;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* --------------------------------------------------
+ * Header
+ * -------------------------------------------------- */
+.todo-app header h1 {
+  font-size: 1.8rem;
+  text-align: center;
+  color: var(--color-primary);
+  margin-bottom: 0.5rem;
+}
+
+/* --------------------------------------------------
+ * Input section – text field + Add button
+ * -------------------------------------------------- */
+.input-section {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.input-section input {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--color-primary);
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: border-color var(--transition-duration) var(--transition-ease),
+              box-shadow var(--transition-duration) var(--transition-ease);
+  background: #fff;
+  color: #333;
+}
+
+.input-section input:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 4px rgba(245, 166, 35, 0.2);
+}
+
+.input-section button {
+  padding: 0.75rem 1.5rem;
+  background: var(--color-primary);
+  color: var(--color-text-primary);
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background var(--transition-duration) var(--transition-ease),
+              transform var(--transition-duration) var(--transition-ease),
+              box-shadow var(--transition-duration) var(--transition-ease);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.input-section button:hover {
+  background: var(--color-accent);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.input-section button:focus {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(74, 144, 226, 0.3);
+}
+
+/* --------------------------------------------------
+ * Filter navigation tabs
+ * -------------------------------------------------- */
+.filter-nav .filters {
+  display: flex;
+  justify-content: center;
+  list-style: none;
+  gap: 1rem;
+  padding: 0;
+}
+
+.filter-nav .filters li {
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  user-select: none;
+  background: transparent;
+  color: var(--color-text-muted);
+  transition: background var(--transition-duration) var(--transition-ease),
+              color var(--transition-duration) var(--transition-ease);
+}
+
+.filter-nav .filters li:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.filter-nav .filters li.active {
+  background: var(--color-primary);
+  color: var(--color-text-primary);
+}
+
+/* --------------------------------------------------
+ * Todo list and items
+ * -------------------------------------------------- */
+.todo-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.todo-item {
+  background: #fff;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: grab; /* drag‑handle */
+  transition: background var(--transition-duration) var(--transition-ease),
+              opacity var(--transition-duration) var(--transition-ease),
+              transform var(--transition-duration) var(--transition-ease);
+}
+
+.todo-item:hover {
+  background: #f9f9f9;
+}
+
+.todo-item.completed {
+  color: var(--color-text-muted);
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+.todo-item button {
+  background: transparent;
+  border: none;
+  color: var(--color-primary);
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: color var(--transition-duration) var(--transition-ease);
+}
+
+.todo-item button:hover {
+  color: var(--color-accent);
+}
+
+/* --------------------------------------------------
+ * Footer – Clear Completed button
+ * -------------------------------------------------- */
+.todo-app footer button {
+  background: var(--color-secondary);
+  color: var(--color-text-primary);
+  border: none;
+  border-radius: 6px;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  transition: background var(--transition-duration) var(--transition-ease),
+              transform var(--transition-duration) var(--transition-ease);
+}
+
+.todo-app footer button:hover {
+  background: var(--color-accent);
+  transform: translateY(-1px);
+}
+
+/* --------------------------------------------------
+ * Responsive design
+ * -------------------------------------------------- */
+@media (max-width: 600px) {
+  .input-section {
+    flex-direction: column;
+  }
+
+  .input-section button {
+    width: 100%;
+  }
+}
+
+/* --------------------------------------------------
+ * Transitions for dynamic list changes (JS will toggle classes)
+ * -------------------------------------------------- */
+.todo-item.enter {
+  opacity: 0;
+  transform: translateY(-10px);
+}
+
+.todo-item.enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity var(--transition-duration) var(--transition-ease),
+              transform var(--transition-duration) var(--transition-ease);
+}
+
+.todo-item.leave {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.todo-item.leave-active {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity var(--transition-duration) var(--transition-ease),
+              transform var(--transition-duration) var(--transition-ease);
+}

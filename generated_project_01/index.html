@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Colorful Todo</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="app.js"></script>
+</head>
+<body>
+    <div class="todo-app" role="application" aria-labelledby="todo-app-title">
+        <!-- Header -->
+        <header>
+            <h1 id="todo-app-title">Colorful Todo</h1>
+        </header>
+        <!-- Input Section -->
+        <section class="input-section" aria-label="Add new todo">
+            <input id="new-todo-input" type="text" placeholder="What needs to be done?" aria-label="New todo" />
+            <button id="add-todo-btn" aria-label="Add todo">Add</button>
+        </section>
+        <!-- Filter Tabs -->
+        <nav class="filter-nav" aria-label="Todo filters">
+            <ul class="filters" role="tablist">
+                <li data-filter="all" class="active" role="tab" aria-selected="true" tabindex="0">All</li>
+                <li data-filter="active" role="tab" aria-selected="false" tabindex="-1">Active</li>
+                <li data-filter="completed" role="tab" aria-selected="false" tabindex="-1">Completed</li>
+            </ul>
+        </nav>
+        <!-- Todo List -->
+        <ul id="todo-list" class="todo-list" aria-live="polite" aria-relevant="additions removals"></ul>
+        <!-- Footer -->
+        <footer>
+            <button id="clear-completed-btn" aria-label="Clear completed todos">Clear Completed</button>
+        </footer>
+    </div>
+</body>
+</html>
